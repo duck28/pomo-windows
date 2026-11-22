@@ -23,10 +23,11 @@
       {
         "label": "popover",
         "title": "Pomo Companion",
-        "width": 310,
-        "height": 520,
+        "width": 328,
+        "height": 556,
         "resizable": false,
         "decorations": false,
+        "shadow": true,
         "alwaysOnTop": true,
         "visible": false,
         "skipTaskbar": true,

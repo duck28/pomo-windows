@@ -1,20 +1,252 @@
 @import "tailwindcss";
 
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color-scheme: light dark;
+  --font-rounded: "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pomo-bg: #f6f5f2;
+  --pomo-surface: #fdfcfb;
+  --pomo-surface-tint: rgba(47, 46, 42, 0.038);
+  --pomo-surface-hover: rgba(47, 46, 42, 0.068);
+  --pomo-border: rgba(47, 46, 42, 0.12);
+  --pomo-border-subtle: rgba(47, 46, 42, 0.07);
+  --pomo-ink: #2f2e2a;
+  --pomo-ink-2: #6a6860;
+  --pomo-ink-3: #928f86;
+  --pomo-accent: #e06352;
+  --pomo-backdrop: rgba(20, 19, 17, 0.34);
+  --pomo-shadow-lg: 0 18px 44px -10px rgba(0, 0, 0, 0.18), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --pomo-shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.14), 0 2px 8px -2px rgba(0, 0, 0, 0.05);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pomo-bg: #1c1b19;
+    --pomo-surface: #252421;
+    --pomo-surface-tint: rgba(255, 253, 248, 0.055);
+    --pomo-surface-hover: rgba(255, 253, 248, 0.09);
+    --pomo-border: rgba(255, 253, 248, 0.13);
+    --pomo-border-subtle: rgba(255, 253, 248, 0.075);
+    --pomo-ink: #f2f0eb;
+    --pomo-ink-2: #aba79e;
+    --pomo-ink-3: #7d7a72;
+    --pomo-backdrop: rgba(0, 0, 0, 0.56);
+    --pomo-shadow-lg: 0 22px 50px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -2px rgba(0, 0, 0, 0.3);
+    --pomo-shadow-md: 0 14px 36px -6px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.25);
+  }
+}
+
+html,
 body {
   margin: 0;
   padding: 0;
+  background-color: var(--pomo-bg);
+  color: var(--pomo-ink);
+  font-family: var(--font-rounded);
   user-select: none;
   -webkit-user-select: none;
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Rounded numbers font styling */
 .font-rounded {
-  font-feature-settings: "cv01", "cv02", "cv03", "cv04";
-  letter-spacing: -0.02em;
+  font-family: var(--font-rounded);
+}
+
+.tabular-clock {
+  font-family: var(--font-rounded);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Shared button styling matching PomoButtonStyle.swift */
+.pomo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: var(--font-rounded);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pomo-ink);
+  background-color: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pomo-btn-primary {
+  background-color: color-mix(in srgb, var(--pomo-accent) 32%, transparent);
+  border-color: color-mix(in srgb, var(--pomo-accent) 36%, transparent);
+}
+
+.pomo-btn-primary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--pomo-accent) 44%, transparent);
+  border-color: color-mix(in srgb, var(--pomo-accent) 52%, transparent);
+}
+
+.pomo-btn-secondary {
+  background-color: color-mix(in srgb, var(--pomo-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--pomo-accent) 35%, transparent);
+}
+
+.pomo-btn-secondary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--pomo-accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--pomo-accent) 48%, transparent);
+}
+
+.pomo-btn-quiet {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.pomo-btn-quiet:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--pomo-accent) 12%, transparent);
+}
+
+.pomo-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.pomo-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pomo-btn:focus-visible,
+.pomo-focusable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--pomo-surface), 0 0 0 4px var(--pomo-accent);
+}
+
+/* Smooth companion & surface transitions */
+@keyframes pomo-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pomo-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pomo-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pomo-pop-y, -6px)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pomo-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pomo-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pomo-ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pomo-backdrop {
+  animation: pomo-backdrop-in 160ms ease-out forwards;
+}
+
+.animate-pomo-modal {
+  animation: pomo-modal-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pomo-popover {
+  animation: pomo-popover-in 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pomo-view {
+  animation: pomo-view-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pomo-message {
+  animation: pomo-message-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pomo-breathe {
+  animation: pomo-ambient-breathe 4.6s ease-in-out infinite;
+}
+
+/* Subtle warm scrollbars */
+.pomo-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pomo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pomo-scroll::-webkit-scrollbar-thumb {
+  background: var(--pomo-border);
+  border-radius: 9999px;
+}
+
+.pomo-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--pomo-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pomo-backdrop,
+  .animate-pomo-modal,
+  .animate-pomo-popover,
+  .animate-pomo-view,
+  .animate-pomo-message,
+  .animate-pomo-breathe {
+    animation: none !important;
+  }
+
+  .pomo-btn {
+    transition-duration: 0.01ms !important;
+  }
 }
